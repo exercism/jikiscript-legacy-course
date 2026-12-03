@@ -2,6 +2,7 @@ import React from 'react'
 import { GraphicalIcon } from '@/components/common/GraphicalIcon'
 import { Layout } from '../App'
 import { projects } from '../content'
+import { FallbackImage } from "../FallbackImage"
 import { projectPath } from '../router'
 
 export function ProjectsIndexPage() {
@@ -39,7 +40,7 @@ export function ProjectsIndexPage() {
                 className="c-project-widget available"
               >
                 <div className="flex items-start">
-                  <img
+                  <FallbackImage
                     src={`./images/bootcamp/projects/${project.slug}.svg`}
                     alt=""
                   />

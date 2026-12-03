@@ -67,7 +67,7 @@ function _Header() {
           href={links.dashboardIndex}
           className={assembleClassNames('btn-secondary btn-xxs')}
         >
-          Back
+          Back to projects
         </a>
       </div>
     </div>

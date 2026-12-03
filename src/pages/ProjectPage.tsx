@@ -2,6 +2,7 @@ import React from 'react'
 import { GraphicalIcon } from '@/components/common/GraphicalIcon'
 import { Layout } from '../App'
 import { findProject } from '../content'
+import { FallbackImage } from "../FallbackImage"
 import { exercisePath } from '../router'
 
 export function ProjectPage({ projectSlug }: { projectSlug: string }) {
@@ -37,7 +38,7 @@ export function ProjectPage({ projectSlug }: { projectSlug: string }) {
 
           <div className="lg-container">
             <div className="project-bar">
-              <img
+              <FallbackImage
                 src={`./images/bootcamp/projects/${project.slug}.svg`}
                 width={64}
                 height={64}
@@ -65,7 +66,7 @@ export function ProjectPage({ projectSlug }: { projectSlug: string }) {
                 className="c-exercise-widget available size-medium"
               >
                 <div className="flex items-start">
-                  <img
+                  <FallbackImage
                     src={`./images/bootcamp/exercises/${project.slug}/${exercise.slug}.svg`}
                     alt=""
                   />
