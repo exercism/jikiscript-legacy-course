@@ -102,7 +102,7 @@ projectSlugs.sort((a, b) => {
   return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib) || a.localeCompare(b)
 })
 
-fs.rmSync(OUT, { recursive: true, force: true })
+// Overwrite in place: deleting the folder first breaks a running `pnpm dev`.
 fs.mkdirSync(path.join(OUT, 'exercises'), { recursive: true })
 
 const LINKS = {
