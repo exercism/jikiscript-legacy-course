@@ -29,3 +29,11 @@ The app itself lives in `src/`:
 ## Assets
 
 `public/images/` holds icons and images copied from the website (`app/images`) and from the `website-icons` repo (`bootcamp/` and `tracks/`). `public/bootcamp/images/` holds the images that exercises reference as `/bootcamp/images/...`, copied from the `exercism/images` repo. These absolute paths only work if the site is served from the root of its host.
+
+## Deployment
+
+Every push to `main` builds the site and deploys it to GitHub Pages at https://og-bootcamp.exercism.org, using `.github/workflows/deploy.yml`. `public/CNAME` sets the custom domain.
+
+## Licence
+
+This code comes from the Exercism website and is licensed under the AGPL, like the website. See `LICENCE.md`.
