@@ -140,6 +140,7 @@ function ActualOutputContent({
               ? 'sepia(100%) invert(100%) hue-rotate(116deg) brightness(110%)'
               : 'none',
           aspectRatio: context.code.aspectRatio,
+          ['--ar' as string]: context.code.aspectRatio,
         }}
       >
         {/* student's code's output */}

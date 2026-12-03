@@ -16,6 +16,7 @@ export function ExpectedOutput() {
         className="css-render-expected"
         style={{
           aspectRatio: context.code.aspectRatio,
+          ['--ar' as string]: context.code.aspectRatio,
         }}
       >
         <iframe

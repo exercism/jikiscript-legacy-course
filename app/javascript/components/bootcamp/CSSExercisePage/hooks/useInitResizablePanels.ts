@@ -9,7 +9,7 @@ export function useInitResizablePanels() {
     secondarySize: RHSWidth,
     handleMouseDown: handleWidthChangeMouseDown,
   } = useResizablePanels({
-    initialSize: 800,
+    initialSize: Math.min(800, Math.round(window.innerWidth * 0.5)),
     direction: 'horizontal',
     localStorageId: 'frontend-training-page-size',
     onChange: (panelSizes) => {

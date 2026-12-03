@@ -11,12 +11,12 @@ export function RHS() {
   return (
     <div className="page-body-rhs" style={{ width: RHSWidth }}>
       <div className="flex gap-8 h-full">
-        <div className="flex flex-col gap-12">
+        <div className="flex flex-col gap-12 min-w-0 flex-[0_1_55%]">
           <ExpectedOutput />
           <ActualOutput />
         </div>
 
-        <div className="h-100 overflow-auto">
+        <div className="h-100 overflow-auto flex-1 min-w-[240px]">
           <Instructions />
         </div>
       </div>
