@@ -36,4 +36,4 @@ Every push to `main` builds the site and deploys it to GitHub Pages at https://o
 
 ## Licence
 
-This code comes from the Exercism website and is licensed under the AGPL, like the website. See `LICENCE.md`.
+Copyright (c) 2026 Exercism. All rights reserved. See `LICENCE.md`.
