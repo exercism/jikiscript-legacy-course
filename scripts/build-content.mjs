@@ -82,7 +82,14 @@ function markdownToHtml(text) {
 // are copied into public/images/bootcamp/, and "./" keeps the path working
 // wherever the app is hosted.
 const localiseAssets = (html) =>
-  html.replaceAll('https://assets.exercism.org/bootcamp/', './images/bootcamp/')
+  html
+    .replaceAll('https://assets.exercism.org/bootcamp/', './images/bootcamp/')
+    .replaceAll('https://assets.exercism.org/tracks/', './images/tracks/')
+    // Site assets carry a content hash in their name, e.g. concepts-1a2b...svg
+    .replace(
+      /https:\/\/assets\.exercism\.org\/assets\/(graphics|icons)\/([a-z0-9-]+?)-[0-9a-f]{40}\.svg/g,
+      './images/$1/$2.svg'
+    )
 
 // ---- Content ---------------------------------------------------------------
 
@@ -252,7 +259,11 @@ for (const projectSlug of projectSlugs) {
       }
     }
 
-    fs.writeFileSync(path.join(OUT, 'exercises', `${projectSlug}--${slug}.json`), JSON.stringify(props))
+    // Config files and example solutions also point at the old asset host.
+    fs.writeFileSync(
+      path.join(OUT, 'exercises', `${projectSlug}--${slug}.json`),
+      localiseAssets(JSON.stringify(props))
+    )
     listing.push({
       id,
       slug,

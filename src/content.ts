@@ -79,6 +79,23 @@ const fill = (text: string | undefined, kind: 'jiki' | 'js' | 'html' | 'css') =>
     (_, project, exercise) => previousSolution(project, exercise, kind)
   )
 
+// The editors trim the stub's trailing whitespace, which can leave a readonly
+// range pointing past the end of the document (and makes CodeMirror throw).
+function clampRanges(
+  ranges: Record<string, { from: number; to: number }[]> | null,
+  texts: Record<string, string>
+) {
+  if (!ranges) return ranges
+  const clamped: typeof ranges = {}
+  for (const [kind, list] of Object.entries(ranges)) {
+    const lines = (texts[kind] ?? '').trim().split('\n').length
+    clamped[kind] = list
+      .filter((range) => range.from <= lines)
+      .map((range) => ({ from: range.from, to: Math.min(range.to, lines) }))
+  }
+  return clamped
+}
+
 export async function loadExercise(projectSlug: string, slug: string) {
   const load = exerciseModules[`./generated/exercises/${projectSlug}--${slug}.json`]
   if (!load) return null
@@ -93,11 +110,15 @@ export async function loadExercise(projectSlug: string, slug: string) {
       html: props.code.stub.html,
       css: props.code.stub.css,
     })
+    props.code.readonly_ranges = clampRanges(props.code.readonly_ranges, props.code.stub)
+    props.code.default_readonly_ranges = props.code.readonly_ranges
   } else if (language === 'frontend') {
     props.code.stub.html = fill(props.code.stub.html, 'html')
     props.code.stub.css = fill(props.code.stub.css, 'css')
     props.code.stub.js = fill(props.code.stub.js, 'js')
     props.code.code = JSON.stringify(props.code.stub)
+    props.code.readonly_ranges = clampRanges(props.code.readonly_ranges, props.code.stub)
+    props.code.default_readonly_ranges = props.code.readonly_ranges
   } else {
     props.code.stub = fill(props.code.stub, language === 'jikiscript' ? 'jiki' : 'js')
     props.code.code = props.code.stub
