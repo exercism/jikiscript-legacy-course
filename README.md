@@ -28,4 +28,4 @@ The app itself lives in `src/`:
 
 ## Assets
 
-`public/images/` holds icons and images copied from the website (`app/images`) and from the `website-icons` repo (`bootcamp/`). Images referenced by some exercises as `/bootcamp/images/...` (for example `coffee-beans.png`) are not part of either repo and are missing.
+`public/images/` holds icons and images copied from the website (`app/images`) and from the `website-icons` repo (`bootcamp/` and `tracks/`). `public/bootcamp/images/` holds the images that exercises reference as `/bootcamp/images/...`, copied from the `exercism/images` repo. These absolute paths only work if the site is served from the root of its host.
