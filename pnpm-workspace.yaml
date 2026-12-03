@@ -1,0 +1,4 @@
+# Same pin as the website, so CodeMirror versions match.
+overrides:
+  "@codemirror/state": 6.7.5
+  "@sector-labs/postcss-inline-class>postcss": ^8.5.32

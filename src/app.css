@@ -1,0 +1,27 @@
+@import "../app/css/packs/bootcamp.css";
+
+/* Fallback font and body font, as set up by the website's bootcamp layout. */
+@font-face {
+  font-display: fallback;
+  font-family: PoppinsInitial;
+  font-weight: 400;
+  src: url("/fonts/poppins-v20-latin-regular.woff2") format("woff2");
+}
+@font-face {
+  font-display: fallback;
+  font-family: PoppinsInitial;
+  font-weight: 500 700;
+  src: url("/fonts/poppins-v20-latin-600.woff2") format("woff2");
+}
+@font-face {
+  font-display: fallback;
+  font-family: DSDigital;
+  font-weight: 400;
+  src: url("/fonts/ds-digi.woff2") format("woff2");
+}
+
+body {
+  --body-font: Poppins, PoppinsInitial, sans-serif;
+  font-family: var(--body-font);
+  -webkit-font-smoothing: antialiased;
+}
